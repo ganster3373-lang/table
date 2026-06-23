@@ -1,0 +1,70 @@
+<!DOCTYPE HTML>
+<html>
+ <head>
+  <meta charset="utf-8">
+  <title>Интерактивные таблицы</title>
+ </head>
+ <body>  
+  <table width="100%" border="1" cellspacing="0" cellpadding="4">
+   <tr> 
+    <th>&nbsp;</th><th>Чебурашка</th>
+    <th>Крокодил Гена</th><th>Шапокляк</th>
+   </tr>
+   <tr> 
+    <td>Использовал, пнд.</td>
+	<td><span class="dynamic"><img src="instagram.png"><img src="whatsapp.png"><img src="icq.png"></span></td>
+	<td><span class="dynamic"><img src="telegram.png"><img src="whatsapp.png"><img src="icq.png"></span></td>
+	<td><span class="dynamic"><img src="instagram.png"><img src="telegram.png"><img src="icq.png"></span></td>
+   </tr>
+   <tr> 
+    <td>Использовал, вторник.</td>
+	<td><span class="dynamic"><img src="whatsapp.png"><img src="telegram.png"><img src="icq.png"></span></td>
+	<td><span class="dynamic"><img src="instagram.png"><img src="whatsapp.png"><img src="telegram.png"></span></td>
+	<td><span class="dynamic"><img src="icq.png"><img src="whatsapp.png"><img src="instagram.png"></span></td>
+   </tr>
+   <tr> 
+    <td>Использовал, среда</td>
+	<td><span class="dynamic"><img src="telegram.png"><img src="icq.png"><img src="whatsapp.png"></span></td>
+	<td><span class="dynamic"><img src="instagram.png"><img src="icq.png"><img src="whatsapp.png"></span></td>
+	<td><span class="dynamic"><img src="whatsapp.png"><img src="telegram.png"><img src="instagram.png"></span></td>
+   </tr>
+  </table>
+ </body>
+</html>
+
+<script>
+
+var elems = document.getElementsByClassName("dynamic"),
+ trampInput = document.createElement("input");
+ istdselect = false;
+            trampInput.type = "text";
+            trampInput.style.width = "128px";
+            trampInput.addEventListener("blur", function() {
+				let innerText = trampInput.value;
+				innerText = innerText.replace( /И/gi, "<img src=\"instagram.png\">" );
+				innerText = innerText.replace( /В/gi, "<img src=\"whatsapp.png\">" );
+				innerText = innerText.replace( /А/gi, "<img src=\"icq.png\">" );					
+				innerText = innerText.replace( /Т/gi, "<img src=\"telegram.png\">" );					
+				trampInput.parentNode.innerHTML = innerText;
+				istdselect = false;	
+			}
+            , false);
+for (var i=0; i<elems.length; i++) {
+    var el = elems[i];
+    el.addEventListener("click", function() {
+        if (istdselect) return;
+		istdselect = true;
+		let innerText = this.innerHTML;
+		innerText = innerText.replace( /<img src=\"instagram.png\">/gi, "И" );
+		innerText = innerText.replace( /<img src=\"whatsapp.png\">/gi, "В" );
+		innerText = innerText.replace( /<img src=\"icq.png\">/gi, "А" );		
+		innerText = innerText.replace( /<img src=\"telegram.png\">/gi, "Т" );		
+        trampInput.value = innerText;
+        this.innerHTML = "";
+        this.appendChild(trampInput);
+        trampInput.focus();
+        trampInput.select()
+		}.bind(el), false);
+	};
+	
+</script>
